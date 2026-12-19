@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Medicine Reminder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Medicine Reminder</h1>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+
+        <div class="dashboard-card">
+            <h3 id="totalMedicines">0</h3>
+            <p>Total Medicines</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3 id="totalReminders">0</h3>
+            <p>Reminders</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3 id="takenMedicines">0</h3>
+            <p>Taken</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3 id="pendingMedicines">0</h3>
+            <p>Pending</p>
+        </div>
+
+    </div>
+
+    <!-- Add Medicine Form -->
+    <div id="medicineForm">
+
+        <input type="text"
+               id="medicineName"
+               placeholder="Enter medicine name">
+
+        <input type="text"
+               id="dosage"
+               placeholder="Example: 500 mg">
+
+        <input type="number"
+               id="quantity"
+               placeholder="Enter quantity">
+
+        <input type="date"
+               id="expiryDate">
+
+        <input type="time"
+               id="reminderTime">
+
+        <select id="reminderLanguage">
+            <option value="en-IN">English</option>
+            <option value="ta-IN">Tamil</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="te-IN">Telugu</option>
+        </select>
+
+        <button onclick="saveMedicine()">
+            Save Medicine
+        </button>
+
+    </div>
+
+    <!-- Today's Schedule -->
+    <section id="scheduleSection">
+        <h2>Today's Medicine Schedule</h2>
+        <div id="todaySchedule"></div>
+    </section>
+
+    <!-- My Medicines -->
+    <section id="medicinesSection">
+        <h2>My Medicines</h2>
+
+        <input type="text"
+               id="searchMedicine"
+               placeholder="Search medicine..."
+               onkeyup="searchMedicine()">
+
+        <div id="medicineList"></div>
+    </section>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='js/script.js') }}"></script>
+
+</body>
+</html>
+```
+
+.
